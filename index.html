@@ -1,0 +1,766 @@
+<!--
+GITHUB DOSYALARI
+
+index.html
+d3audio1.mp3
+d3audio2.mp3
+d3audio3.mp3
+d3audio4.mp3
+-->
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Dinleme Pratiği | 3. Bölüm</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:Arial,sans-serif;
+background:#eef4fb;
+color:#1e293b;
+}
+
+.topbar{
+background:white;
+padding:22px;
+font-size:32px;
+font-weight:bold;
+color:#0f4c8a;
+}
+
+.cover{
+padding:35px 20px 60px;
+}
+
+.cover-card{
+background:white;
+border-radius:40px;
+padding:60px 30px;
+max-width:950px;
+margin:auto;
+text-align:center;
+position:relative;
+overflow:hidden;
+}
+
+.circle1,.circle2{
+position:absolute;
+width:260px;
+height:260px;
+background:#dce9fb;
+border-radius:50%;
+}
+
+.circle1{
+top:-120px;
+right:-90px;
+}
+
+.circle2{
+bottom:-140px;
+left:-110px;
+}
+
+.cover-card h1{
+font-size:68px;
+line-height:1.2;
+color:#0f4c8a;
+position:relative;
+z-index:2;
+}
+
+.cover-card h2{
+font-size:42px;
+margin-top:20px;
+color:#2563eb;
+position:relative;
+z-index:2;
+}
+
+.description{
+margin-top:45px;
+font-size:28px;
+line-height:1.8;
+color:#6b7280;
+position:relative;
+z-index:2;
+}
+
+.start-btn{
+margin-top:55px;
+padding:22px 55px;
+border:none;
+border-radius:22px;
+font-size:28px;
+font-weight:bold;
+background:linear-gradient(135deg,#2563eb,#0f4c8a);
+color:white;
+cursor:pointer;
+position:relative;
+z-index:2;
+}
+
+.main{
+display:none;
+padding:25px;
+max-width:1050px;
+margin:auto;
+}
+
+.test-card{
+background:white;
+padding:35px;
+border-radius:32px;
+margin-bottom:45px;
+box-shadow:0 2px 12px rgba(0,0,0,0.06);
+display:none;
+}
+
+.test-title{
+background:#dce9fb;
+padding:24px;
+border-radius:22px;
+font-size:42px;
+font-weight:bold;
+color:#0f4c8a;
+margin-bottom:30px;
+}
+
+.instructions{
+font-size:24px;
+line-height:1.9;
+color:#475569;
+margin-bottom:35px;
+}
+
+audio{
+width:100%;
+margin-bottom:35px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:35px;
+}
+
+.questions p{
+font-size:28px;
+margin-bottom:30px;
+}
+
+.answer{
+width:75px;
+padding:12px;
+font-size:28px;
+text-align:center;
+border-radius:12px;
+border:2px solid #cbd5e1;
+text-transform:uppercase;
+transition:0.3s;
+}
+
+.correct{
+border:3px solid #10b981 !important;
+background:#ecfdf5;
+}
+
+.wrong{
+border:3px solid #ef4444 !important;
+background:#fef2f2;
+}
+
+.correct-answer{
+font-size:16px;
+color:#ef4444;
+margin-top:6px;
+display:block;
+}
+
+.options{
+font-size:26px;
+line-height:2;
+}
+
+.buttons{
+margin-top:40px;
+display:flex;
+flex-wrap:wrap;
+gap:15px;
+}
+
+.btn{
+padding:16px 28px;
+border:none;
+border-radius:16px;
+font-size:22px;
+font-weight:bold;
+cursor:pointer;
+}
+
+.submit-btn{
+background:#2563eb;
+color:white;
+}
+
+.retry-btn{
+background:#f59e0b;
+color:white;
+display:none;
+}
+
+.show-btn{
+background:#10b981;
+color:white;
+display:none;
+}
+
+.next-btn{
+background:#0f4c8a;
+color:white;
+display:none;
+}
+
+.result{
+display:none;
+margin-top:28px;
+font-size:28px;
+font-weight:bold;
+background:#f8fafc;
+padding:20px;
+border-radius:18px;
+}
+
+.answers{
+display:none;
+margin-top:25px;
+background:#f8fafc;
+padding:22px;
+border-radius:18px;
+font-size:24px;
+line-height:2;
+}
+
+.footer{
+text-align:center;
+padding:40px;
+font-size:18px;
+color:#64748b;
+}
+
+@media(max-width:768px){
+
+.topbar{
+font-size:18px;
+}
+
+.cover-card h1{
+font-size:38px;
+}
+
+.cover-card h2{
+font-size:28px;
+}
+
+.description{
+font-size:19px;
+}
+
+.start-btn{
+width:100%;
+font-size:24px;
+padding:18px;
+}
+
+.test-title{
+font-size:28px;
+}
+
+.instructions{
+font-size:18px;
+}
+
+.grid{
+grid-template-columns:1fr;
+}
+
+.questions p{
+font-size:22px;
+}
+
+.options{
+font-size:20px;
+}
+
+.answer{
+font-size:22px;
+width:60px;
+}
+
+.btn{
+width:100%;
+font-size:18px;
+}
+
+.result{
+font-size:22px;
+}
+
+.answers{
+font-size:20px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+Mushtariy | Bintu Ma'ruf
+</div>
+
+<div class="cover">
+
+<div class="cover-card">
+
+<div class="circle1"></div>
+<div class="circle2"></div>
+
+<h1>Dinleme Pratiği</h1>
+
+<h2>3. Bölüm</h2>
+
+<div class="description">
+Bu bölümde farklı konuşmacıları dinleyecek ve uygun seçeneklerle eşleştirme çalışmaları yapacaksınız.
+</div>
+
+<button class="start-btn" onclick="startPractice()">
+Pratiğe Başla
+</button>
+
+</div>
+
+</div>
+
+<div class="main" id="main">
+
+<!-- TEST 1 -->
+
+<div class="test-card" id="test1">
+
+<div class="test-title">Test 1</div>
+
+<div class="instructions">
+Sorular S15-S18.
+İnsanların kontrol etmekte zorlandıkları alışkanlıklar hakkında konuştuklarını duyacaksınız.
+</div>
+
+<audio controls>
+<source src="d3audio1.mp3" type="audio/mpeg">
+</audio>
+
+<div class="grid">
+
+<div class="questions">
+
+<p>S15. 1. Konuşmacı<br><br>
+<input class="answer t1q1">
+<span id="feedback11"></span></p>
+
+<p>S16. 2. Konuşmacı<br><br>
+<input class="answer t1q2">
+<span id="feedback12"></span></p>
+
+<p>S17. 3. Konuşmacı<br><br>
+<input class="answer t1q3">
+<span id="feedback13"></span></p>
+
+<p>S18. 4. Konuşmacı<br><br>
+<input class="answer t1q4">
+<span id="feedback14"></span></p>
+
+</div>
+
+<div class="options">
+A) her şeye geç kalmak<br>
+B) çok fazla egzersiz yapmak<br>
+C) gereksiz şeyler satın almak<br>
+D) çok fazla televizyon izlemek<br>
+E) internette çok fazla zaman geçirmek<br>
+F) çok uyumak
+</div>
+
+</div>
+
+<div class="buttons">
+
+<button class="btn submit-btn" onclick="checkTest(1,['E','C','B','A'],'next1')">Cevapları Gönder</button>
+
+<button class="btn retry-btn" id="retry1" onclick="retryTest(1)">Tekrar Dene</button>
+
+<button class="btn show-btn" id="show1" onclick="showAnswers(1)">Cevapları Gör</button>
+
+<button class="btn next-btn" id="next1" onclick="openTest(2)">Bir Sonraki Teste Geç</button>
+
+</div>
+
+<div class="result" id="result1"></div>
+
+<div class="answers" id="answers1">
+S15 → E <br>
+S16 → C <br>
+S17 → B <br>
+S18 → A
+</div>
+
+</div>
+
+<!-- TEST 2 -->
+
+<div class="test-card" id="test2">
+
+<div class="test-title">Test 2</div>
+
+<div class="instructions">
+Sorular S15-S18.
+İnsanların günlük hayat alışkanlıkları hakkında konuştuklarını duyacaksınız.
+</div>
+
+<audio controls>
+<source src="d3audio2.mp3" type="audio/mpeg">
+</audio>
+
+<div class="grid">
+
+<div class="questions">
+
+<p>S15. 1. Konuşmacı<br><br>
+<input class="answer t2q1">
+<span id="feedback21"></span></p>
+
+<p>S16. 2. Konuşmacı<br><br>
+<input class="answer t2q2">
+<span id="feedback22"></span></p>
+
+<p>S17. 3. Konuşmacı<br><br>
+<input class="answer t2q3">
+<span id="feedback23"></span></p>
+
+<p>S18. 4. Konuşmacı<br><br>
+<input class="answer t2q4">
+<span id="feedback24"></span></p>
+
+</div>
+
+<div class="options">
+A) kitap okumayı seviyor<br>
+B) spor yapmaktan hoşlanıyor<br>
+C) kahve içmeyi seviyor<br>
+D) geç uyuyor<br>
+E) seyahat etmeyi seviyor<br>
+F) müzik dinlemeyi seviyor
+</div>
+
+</div>
+
+<div class="buttons">
+
+<button class="btn submit-btn" onclick="checkTest(2,['B','C','A','E'],'next2')">Cevapları Gönder</button>
+
+<button class="btn retry-btn" id="retry2" onclick="retryTest(2)">Tekrar Dene</button>
+
+<button class="btn show-btn" id="show2" onclick="showAnswers(2)">Cevapları Gör</button>
+
+<button class="btn next-btn" id="next2" onclick="openTest(3)">Bir Sonraki Teste Geç</button>
+
+</div>
+
+<div class="result" id="result2"></div>
+
+<div class="answers" id="answers2">
+S15 → B <br>
+S16 → C <br>
+S17 → A <br>
+S18 → E
+</div>
+
+</div>
+
+<!-- TEST 3 -->
+
+<div class="test-card" id="test3">
+
+<div class="test-title">Test 3</div>
+
+<div class="instructions">
+Sorular S15-S18.
+Farklı konuşmacıların görüşlerini dinleyiniz ve uygun seçenekleri bulunuz.
+</div>
+
+<audio controls>
+<source src="d3audio3.mp3" type="audio/mpeg">
+</audio>
+
+<div class="grid">
+
+<div class="questions">
+
+<p>S15. 1. Konuşmacı<br><br>
+<input class="answer t3q1">
+<span id="feedback31"></span></p>
+
+<p>S16. 2. Konuşmacı<br><br>
+<input class="answer t3q2">
+<span id="feedback32"></span></p>
+
+<p>S17. 3. Konuşmacı<br><br>
+<input class="answer t3q3">
+<span id="feedback33"></span></p>
+
+<p>S18. 4. Konuşmacı<br><br>
+<input class="answer t3q4">
+<span id="feedback34"></span></p>
+
+</div>
+
+<div class="options">
+A) sinemaya gitmeyi seviyor<br>
+B) her gün spor yapıyor<br>
+C) geç kahvaltı ediyor<br>
+D) bilgisayar oyunu oynuyor<br>
+E) yürüyüş yapmayı seviyor<br>
+F) çok kitap satın alıyor
+</div>
+
+</div>
+
+<div class="buttons">
+
+<button class="btn submit-btn" onclick="checkTest(3,['A','C','B','E'],'next3')">Cevapları Gönder</button>
+
+<button class="btn retry-btn" id="retry3" onclick="retryTest(3)">Tekrar Dene</button>
+
+<button class="btn show-btn" id="show3" onclick="showAnswers(3)">Cevapları Gör</button>
+
+<button class="btn next-btn" id="next3" onclick="openTest(4)">Bir Sonraki Teste Geç</button>
+
+</div>
+
+<div class="result" id="result3"></div>
+
+<div class="answers" id="answers3">
+S15 → A <br>
+S16 → C <br>
+S17 → B <br>
+S18 → E
+</div>
+
+</div>
+
+<!-- TEST 4 -->
+
+<div class="test-card" id="test4">
+
+<div class="test-title">Test 4</div>
+
+<div class="instructions">
+Sorular S15-S18.
+Konuşmacıları dinleyin ve doğru seçeneklerle eşleştirin.
+</div>
+
+<audio controls>
+<source src="d3audio4.mp3" type="audio/mpeg">
+</audio>
+
+<div class="grid">
+
+<div class="questions">
+
+<p>S15. 1. Konuşmacı<br><br>
+<input class="answer t4q1">
+<span id="feedback41"></span></p>
+
+<p>S16. 2. Konuşmacı<br><br>
+<input class="answer t4q2">
+<span id="feedback42"></span></p>
+
+<p>S17. 3. Konuşmacı<br><br>
+<input class="answer t4q3">
+<span id="feedback43"></span></p>
+
+<p>S18. 4. Konuşmacı<br><br>
+<input class="answer t4q4">
+<span id="feedback44"></span></p>
+
+</div>
+
+<div class="options">
+A) kahve içmeyi seviyor<br>
+B) her gün erken kalkıyor<br>
+C) müzik dinliyor<br>
+D) arkadaşlarıyla geziyor<br>
+E) film izliyor<br>
+F) spor salonuna gidiyor
+</div>
+
+</div>
+
+<div class="buttons">
+
+<button class="btn submit-btn" onclick="checkTest(4,['C','A','B','D'])">Cevapları Gönder</button>
+
+<button class="btn retry-btn" id="retry4" onclick="retryTest(4)">Tekrar Dene</button>
+
+<button class="btn show-btn" id="show4" onclick="showAnswers(4)">Cevapları Gör</button>
+
+</div>
+
+<div class="result" id="result4"></div>
+
+<div class="answers" id="answers4">
+S15 → C <br>
+S16 → A <br>
+S17 → B <br>
+S18 → D
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function startPractice(){
+
+document.getElementById("main").style.display="block";
+document.getElementById("test1").style.display="block";
+
+window.scrollTo({
+top:document.getElementById("main").offsetTop,
+behavior:"smooth"
+});
+
+}
+
+function checkTest(testNumber,answers,nextButton){
+
+let correct=0;
+
+for(let i=1;i<=4;i++){
+
+let input=document.querySelector(`.t${testNumber}q${i}`);
+
+let value=input.value.toUpperCase();
+
+input.classList.remove("correct");
+input.classList.remove("wrong");
+
+document.getElementById(`feedback${testNumber}${i}`).innerHTML="";
+
+if(value===answers[i-1]){
+
+correct++;
+input.classList.add("correct");
+
+}else{
+
+input.classList.add("wrong");
+
+document.getElementById(`feedback${testNumber}${i}`).innerHTML=
+`<span class="correct-answer">
+Doğru cevap: ${answers[i-1]}
+</span>`;
+
+}
+
+}
+
+let wrong=4-correct;
+
+let result=document.getElementById(`result${testNumber}`);
+
+result.style.display="block";
+
+result.innerHTML=
+`✅ Doğru: ${correct} | ❌ Yanlış: ${wrong}`;
+
+document.getElementById(`retry${testNumber}`).style.display="inline-block";
+
+document.getElementById(`show${testNumber}`).style.display="inline-block";
+
+if(nextButton){
+document.getElementById(nextButton).style.display="inline-block";
+}
+
+document.getElementById(`test${testNumber}`).scrollIntoView({
+behavior:"smooth",
+block:"start"
+});
+
+}
+
+function retryTest(testNumber){
+
+for(let i=1;i<=4;i++){
+
+let input=document.querySelector(`.t${testNumber}q${i}`);
+
+input.value="";
+
+input.classList.remove("correct");
+input.classList.remove("wrong");
+
+document.getElementById(`feedback${testNumber}${i}`).innerHTML="";
+
+}
+
+document.getElementById(`result${testNumber}`).style.display="none";
+
+document.getElementById(`answers${testNumber}`).style.display="none";
+
+window.scrollTo({
+top:document.getElementById(`test${testNumber}`).offsetTop,
+behavior:"smooth"
+});
+
+}
+
+function showAnswers(testNumber){
+
+let answers=document.getElementById(`answers${testNumber}`);
+
+answers.style.display="block";
+
+answers.scrollIntoView({
+behavior:"smooth",
+block:"center"
+});
+
+}
+
+function openTest(testNumber){
+
+document.getElementById(`test${testNumber}`).style.display="block";
+
+document.getElementById(`test${testNumber}`).scrollIntoView({
+behavior:"smooth"
+});
+
+}
+
+</script>
+
+</body>
+</html>
